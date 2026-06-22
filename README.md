@@ -1,0 +1,2 @@
+# proj_8fb-agentflow-ai---enterprise-saas-platform
+A production-ready, enterprise-grade AI Agent SaaS platform built with Next.js App Router that enables organizations to create, manage, deploy, and monetize AI agents for business automation. The platform features multi-tenancy, RBAC, subscription management, AI agent builders, workflow automation, knowledge base integration, analytics, white-label
