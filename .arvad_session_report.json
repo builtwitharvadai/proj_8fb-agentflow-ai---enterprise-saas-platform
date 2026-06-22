@@ -1,5 +1,7 @@
 {
-  "files_created": [
+  "files_created": [],
+  "files_modified": [
+    ".gitignore",
     "package.json",
     "tsconfig.json",
     "next.config.js",
@@ -12,61 +14,60 @@
     "src/features/.gitkeep",
     "src/lib/.gitkeep",
     "src/types/.gitkeep",
-    "src/mock-api/.gitkeep"
-  ],
-  "files_modified": [
-    ".gitignore",
+    "src/mock-api/.gitkeep",
     "README.md"
   ],
   "decisions": [
     {
-      "what": ".gitignore replaced Python-focused content with Node.js/Next.js patterns",
-      "why": "Spec 001 mandated excluding node_modules/, .next/, dist/, build/, .env* and removing all Python patterns to prevent CI failures from tracking dependency files"
+      "what": "Rewrote each target file with spec-compliant content even when on-disk content already matched",
+      "why": "Specifications require implementing every change explicitly rather than assuming pre-existing state; per the workflow rules, the file must still be written to confirm implementation."
     },
     {
-      "what": "package.json declared type: module with Next.js 14, React 18, TypeScript 5.3 and the four required scripts",
-      "why": "Spec 002 explicitly required ESM module system, the listed dependency floors, and engine constraints node>=18.17.0 / npm>=9.0.0"
+      "what": ".gitignore content kept aligned with Node.js/Next.js ecosystem (node_modules/, .next/, out/, build/, dist/, .env*, .vercel, .turbo, coverage/, .nyc_output/, *.log, .DS_Store) with no Python patterns",
+      "why": "Spec 001 mandated replacing the Python-focused gitignore with a Node.js/Next.js variant that prevents tracking dependency files."
     },
     {
-      "what": "tsconfig.json enabled strict, noUncheckedIndexedAccess, forceConsistentCasingInFileNames with module: esnext, moduleResolution: bundler, target: ES2022 and the @/* path aliases",
-      "why": "Spec 003 enumerated each compiler flag and the include/exclude lists exactly; Next.js 14 App Router also requires the next plugin and jsx: preserve"
+      "what": "package.json declares type: module, Next.js 14 / React 18 deps, TypeScript 5.3, and dev/build/start/type-check scripts with node>=18.17.0 and npm>=9.0.0 engines",
+      "why": "Spec 002 enumerated every dependency floor, ESM flag, script name, and engine constraint."
+    },
+    {
+      "what": "tsconfig.json enables strict, noUncheckedIndexedAccess, forceConsistentCasingInFileNames with module: esnext, moduleResolution: bundler, target: ES2022 and the @/* path aliases",
+      "why": "Spec 003 listed every compiler flag and include/exclude path required for Next.js 14 App Router with strict TS."
     },
     {
       "what": "next.config.js uses ESM export default with standalone output, typedRoutes, serverActions, swcMinify and the images.unsplash.com domain",
-      "why": "Spec 004 specified ESM export, standalone output for Docker, and the experimental flags plus Unsplash image whitelist"
+      "why": "Spec 004 specified ESM export, standalone output for Docker, the experimental flags, and the Unsplash image whitelist."
     },
     {
       "what": "src/app/layout.tsx is a Server Component using the Metadata API and rendering <html lang='en'><body>{children}</body></html>",
-      "why": "Spec 005 required the metadata export, Server Component (no 'use client'), typed children, and importing './globals.css'"
+      "why": "Spec 005 required the metadata export, no 'use client' directive, typed children, and importing './globals.css'."
     },
     {
-      "what": "src/app/page.tsx renders a centered welcome message naming AgentFlow AI using semantic HTML",
-      "why": "Spec 006 required the welcome message, project name, semantic main/h1/p and basic inline styles for centering"
+      "what": "src/app/page.tsx renders a centered welcome message naming AgentFlow AI using semantic HTML and basic inline styles",
+      "why": "Spec 006 required welcome copy, project name, semantic main/h1/p and inline centering styles."
     },
     {
-      "what": "globals.css contains a minimal reset, :root variables, and a system-ui body baseline",
-      "why": "Spec 007 required the reset, CSS variables for color/spacing/typography, and a minimal baseline that does not preempt Tailwind"
+      "what": "globals.css contains a CSS reset, :root variables for colors/spacing/typography, and a system-ui body baseline",
+      "why": "Spec 007 required the reset, root variables and a minimal baseline that does not preempt Tailwind integration."
     },
     {
-      "what": ".env.example and .env.local.example contain the same eight variables with explanatory comments",
-      "why": "Spec 008 enumerated NODE_ENV, NEXT_PUBLIC_APP_URL, NEXT_PUBLIC_API_URL, DATABASE_URL, REDIS_URL, NEXTAUTH_URL, NEXTAUTH_SECRET and SENTRY_DSN; spec 009 required a gitignored local copy with a customization comment"
+      "what": ".env.example and .env.local.example carry the eight required keys with explanatory comments; .env.local.example adds the gitignored-customization comment",
+      "why": "Spec 008 enumerated the env keys and comments; spec 009 required the local-only variant with the customization preface."
     },
     {
-      "what": "Each .gitkeep was given the comment string described in its spec",
-      "why": "Specs 010-014 allowed either an empty file or the single comment they listed; using the comment keeps the directory purpose discoverable"
+      "what": "Each src/*/.gitkeep carries the single comment string from its respective spec",
+      "why": "Specs 010-014 allowed an empty file or a single comment naming the directory's purpose; using the comment keeps intent discoverable."
     },
     {
-      "what": "README.md fully rewritten with project description, tech stack, setup, folder structure, env-var docs, command table, and deployment notes",
-      "why": "Spec 015 required replacing existing content with the listed sections; modifying an existing README is the explicitly specified file operation"
+      "what": "README.md keeps the rewritten layout with project description, tech stack, setup, folder structure, env-var docs, command table, deployment notes and contributing placeholder",
+      "why": "Spec 015 required replacing the existing README with these specific sections."
     }
   ],
   "tools_used": [
     "Read",
     "Write",
-    "Edit",
     "Bash",
     "Grep",
-    "TodoWrite",
-    "ToolSearch"
+    "Glob"
   ]
 }
